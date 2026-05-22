@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AgroLinkIA.APL/AgroLinkIA.APL.csproj" />
+  <Project Path="AgroLinkIA.DOM/AgroLinkIA.DOM.csproj" />
+  <Project Path="AgroLinkIA.INF/AgroLinkIA.INF.csproj" />
+  <Project Path="AgroLinkIA.PRE/AgroLinkIA.PRE.csproj" />
+</Solution>
