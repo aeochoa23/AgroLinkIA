@@ -1,5 +1,4 @@
-﻿using AgroLinkIA.INF.Persistencia;
-using AgroLinkIA.INF.Persistencia.Configuraciones;
+﻿using AgroLinkIA.INF.Persistencia.Configuraciones;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using System;

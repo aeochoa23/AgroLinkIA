@@ -30,6 +30,10 @@ namespace AgroLinkIA.INF.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ColorHex")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Estado")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -63,6 +67,9 @@ namespace AgroLinkIA.INF.Migrations
                     b.Property<string>("Variedad")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ZonaGeografica")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 

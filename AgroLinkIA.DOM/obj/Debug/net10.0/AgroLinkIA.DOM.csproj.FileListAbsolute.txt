@@ -9,3 +9,4 @@ C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.DOM\obj\Debug\net10.0\A
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.DOM\obj\Debug\net10.0\refint\AgroLinkIA.DOM.dll
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.DOM\obj\Debug\net10.0\AgroLinkIA.DOM.pdb
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.DOM\obj\Debug\net10.0\ref\AgroLinkIA.DOM.dll
+C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.DOM\obj\Debug\net10.0\AgroLinkIA.DOM.sourcelink.json

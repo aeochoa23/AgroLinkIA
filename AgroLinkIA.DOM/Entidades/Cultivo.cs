@@ -16,5 +16,9 @@ namespace AgroLinkIA.DOM.Entidades
         public string Estado { get; set; } = "Activo";
         public string? Notas {  get; set; }
         public DateTime FechaRegistro { get; set; } = DateTime.Now;
+
+        public string ColorHex { get; set; } = "#1D9E75";
+
+        public string? ZonaGeografica { get; set; }
     }
 }

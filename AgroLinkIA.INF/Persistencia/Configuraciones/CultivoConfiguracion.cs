@@ -31,6 +31,12 @@ namespace AgroLinkIA.INF.Persistencia.Configuraciones
                 .HasMaxLength(500);
             builder.Property(c => c.FechaRegistro)
                 .HasDefaultValueSql("GETDATE()");
+            builder.Property(c => c.ColorHex)
+                .IsRequired()
+                .HasMaxLength(10)
+                .HasDefaultValue("#1D9E75");
+            builder.Property(c => c.ZonaGeografica)
+                 .HasMaxLength(100);
         }
     }
 }

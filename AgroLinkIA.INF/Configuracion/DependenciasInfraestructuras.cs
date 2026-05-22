@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Text;
 using AgroLinkIA.DOM.Interfaces;
-using AgroLinkIA.INF.Persistencia;
 using AgroLinkIA.INF.Persistencia.Configuraciones;
 using AgroLinkIA.INF.Repositorios;
 using Microsoft.EntityFrameworkCore;

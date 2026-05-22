@@ -15,6 +15,8 @@ namespace AgroLinkIA.APL.Configuracion
         {
             servicios.AddScoped<IServicioCultivo, ServicioCultivo>();
 
+            servicios.AddScoped<IServicioDashboard, ServicioDashboard>();
+
             return servicios;
         }
     }

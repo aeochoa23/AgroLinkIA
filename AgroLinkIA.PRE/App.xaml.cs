@@ -1,5 +1,7 @@
 ﻿using AgroLinkIA.APL.Configuracion;
 using AgroLinkIA.INF.Configuracion;
+using AgroLinkIA.INF.Persistencia;
+using AgroLinkIA.INF.Persistencia.Configuraciones;
 using AgroLinkIA.PRE.ViewModels;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,7 +25,7 @@ namespace AgroLinkIA.PRE
 
                     servicios.AgregarInfraestructura(cadenaConexion);
                     servicios.AgregarAplicacion();
-
+                    servicios.AddScoped<DashboardViewModel>();
                     servicios.AddSingleton<MainViewModel>();
                     servicios.AddSingleton<MainWindow>();
                 })
@@ -33,8 +35,17 @@ namespace AgroLinkIA.PRE
         {
             await _host.StartAsync();
 
-            var ventanaPrincipal = _host.Services.GetRequiredService<MainWindow>();
+            using (var scope = _host.Services.CreateScope())
+            {
+                var contexto = scope.ServiceProvider
+                    .GetRequiredService<AgroLinkDbContext>();
+                await DatosIniciales.SembrarAsync(contexto);
+            }
+
+            var ventanaPrincipal = _host.Services
+                .GetRequiredService<MainWindow>();
             ventanaPrincipal.Show();
+
             base.OnStartup(e);
         }
         protected override async void OnExit(ExitEventArgs e)

@@ -13,3 +13,4 @@ C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.APL\obj\Debug\net10.0\A
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.APL\obj\Debug\net10.0\refint\AgroLinkIA.APL.dll
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.APL\obj\Debug\net10.0\AgroLinkIA.APL.pdb
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.APL\obj\Debug\net10.0\ref\AgroLinkIA.APL.dll
+C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.APL\obj\Debug\net10.0\AgroLinkIA.APL.sourcelink.json

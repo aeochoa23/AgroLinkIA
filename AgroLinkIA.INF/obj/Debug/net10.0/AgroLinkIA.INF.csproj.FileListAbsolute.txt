@@ -17,3 +17,4 @@ C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.INF\obj\Debug\net10.0\A
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.INF\obj\Debug\net10.0\ref\AgroLinkIA.INF.dll
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.INF\bin\Debug\net10.0\AgroLinkIA.INF.runtimeconfig.json
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.INF\obj\Debug\net10.0\AgroLinkIA.INF.genruntimeconfig.cache
+C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.INF\obj\Debug\net10.0\AgroLinkIA.INF.sourcelink.json

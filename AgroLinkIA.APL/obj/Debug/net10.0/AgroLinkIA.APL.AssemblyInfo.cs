@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AgroLinkIA.APL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13c60e3070807def70371c5a9a06d92ab791fca1")]
 [assembly: System.Reflection.AssemblyProductAttribute("AgroLinkIA.APL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AgroLinkIA.APL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
