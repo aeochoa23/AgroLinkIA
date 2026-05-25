@@ -1,10 +1,15 @@
-﻿using System;
+﻿using AgroLinkIA.APL.Interfaces;
+using AgroLinkIA.PRE.ViewModels;
+using AgroLinkIA.PRE.Views;
+using Microsoft.EntityFrameworkCore.Metadata;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
 using System.Text;
-using AgroLinkIA.PRE.ViewModels;
+using System.Windows.Input;
+using AgroLinkIA.APL.Interfaces;
+using AgroLinkIA.PRE.Views;
 
 namespace AgroLinkIA.PRE.ViewModels
 {
@@ -42,6 +47,29 @@ namespace AgroLinkIA.PRE.ViewModels
                 _vistaActual = value;
                 NotificarCambio(); // Le avisa a WPF que redibuje
             }
+        }
+        private readonly DashboardViewModel _dashboardViewModel;
+        private readonly CultivosViewModel _cultivosViewModel;
+        private readonly IServicioCultivo _servicioCultivo;
+
+        public MainViewModel(
+            DashboardViewModel dashboardViewModel,
+            CultivosViewModel cultivosViewModel,
+            IServicioCultivo servicioCultivo)
+        {
+            _dashboardViewModel = dashboardViewModel;
+            _cultivosViewModel = cultivosViewModel;
+            _servicioCultivo = servicioCultivo;
+
+            NavDashboardCommand = new RelayCommand(() => NavegarA("Dashboard"));
+            NavCultivosCommand = new RelayCommand(() => NavegarA("Cultivos"));
+            NavProduccionCommand = new RelayCommand(() => NavegarA("Produccion"));
+            NavClimaCommand = new RelayCommand(() => NavegarA("Clima"));
+            NavPreciosCommand = new RelayCommand(() => NavegarA("Precios"));
+            NavEstadisticasCommand = new RelayCommand(() => NavegarA("Estadisticas"));
+            NavChatbotCommand = new RelayCommand(() => NavegarA("Chatbot"));
+
+            NavegarA("Dashboard");
         }
 
         // ────────────────────────────────────────────────────
@@ -81,21 +109,6 @@ namespace AgroLinkIA.PRE.ViewModels
         public ICommand NavEstadisticasCommand { get; }
         public ICommand NavChatbotCommand { get; }
 
-        public MainViewModel()
-        {
-            // Inicializamos los comandos de navegación.
-            // RelayCommand es una clase que crearemos en el siguiente archivo.
-            NavDashboardCommand = new RelayCommand(() => NavegarA("Dashboard"));
-            NavCultivosCommand = new RelayCommand(() => NavegarA("Cultivos"));
-            NavProduccionCommand = new RelayCommand(() => NavegarA("Produccion"));
-            NavClimaCommand = new RelayCommand(() => NavegarA("Clima"));
-            NavPreciosCommand = new RelayCommand(() => NavegarA("Precios"));
-            NavEstadisticasCommand = new RelayCommand(() => NavegarA("Estadisticas"));
-            NavChatbotCommand = new RelayCommand(() => NavegarA("Chatbot"));
-
-            // Cargamos el Dashboard al iniciar.
-            NavegarA("Dashboard");
-        }
 
         // ────────────────────────────────────────────────────
         // MÉTODO DE NAVEGACIÓN
@@ -105,9 +118,12 @@ namespace AgroLinkIA.PRE.ViewModels
         {
             TituloSeccion = modulo;
 
-            // Por ahora usamos un placeholder.
-            // En pasos siguientes cargaremos las vistas reales.
-            VistaActual = modulo;
+            VistaActual = modulo switch
+            {
+                "Dashboard" => new DashboardView(_dashboardViewModel),
+                "Cultivos" => CrearVistaCultivos(),
+                _ => (object)modulo
+            };
 
             SubtituloSeccion = modulo switch
             {
@@ -121,5 +137,14 @@ namespace AgroLinkIA.PRE.ViewModels
                 _ => ""
             };
         }
+
+        private CultivosView CrearVistaCultivos()
+        {
+            var vista = new CultivosView(_cultivosViewModel, _servicioCultivo);
+            _ = _cultivosViewModel.CargarCultivosAsync();
+            return vista;
+        }
+
+
     }
 }

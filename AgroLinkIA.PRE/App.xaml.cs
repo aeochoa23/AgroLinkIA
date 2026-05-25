@@ -26,8 +26,10 @@ namespace AgroLinkIA.PRE
                     servicios.AgregarInfraestructura(cadenaConexion);
                     servicios.AgregarAplicacion();
                     servicios.AddScoped<DashboardViewModel>();
+                    servicios.AddScoped<CultivosViewModel>();
                     servicios.AddSingleton<MainViewModel>();
                     servicios.AddSingleton<MainWindow>();
+
                 })
                 .Build();
         }

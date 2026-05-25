@@ -3,8 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\views\\cultivosview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\views\\cultivosview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\viewmodels\\cultivosviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\viewmodels\\cultivosviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\comandos\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\comandos\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,15 +38,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "App.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\App.xaml.cs",
-              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\App.xaml.cs",
-              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\App.xaml.cs",
-              "RelativeToolTip": "AgroLinkIA.PRE\\App.xaml.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "CultivosViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
+              "RelativeToolTip": "AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T02:09:24.465Z",
+              "WhenOpened": "2026-05-24T15:52:25.797Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RelayCommand.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
+              "RelativeToolTip": "AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T15:43:14.747Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T15:36:38.528Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CultivosView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
+              "RelativeToolTip": "AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAABsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T15:35:15.496Z",
               "EditorCaption": ""
             }
           ]

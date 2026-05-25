@@ -24,8 +24,10 @@ namespace AgroLinkIA.APL.Servicios
             {
                 TotalHectareas = cultivos.Sum(c => c.HectareasSembradas),
                 TotalCultivos = cultivos.Count,
-                CultivosActivos = cultivos.Count(c => c.Estado == "Activo"),
-                CultivosEnRiesgo = cultivos.Count(c => c.Estado == "En Riesgo"),
+                CultivosActivos = cultivos.Count(c =>
+                    c.Estado.Trim().ToLower() == "activo"),
+                CultivosEnRiesgo = cultivos.Count(c =>
+                    c.Estado.Trim().ToLower() == "en riesgo"),
                 Cultivos = cultivos,
                 UltimaActualizacion = DateTime.Now
             };

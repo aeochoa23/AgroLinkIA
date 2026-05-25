@@ -4,47 +4,27 @@ using System.Text;
 using AgroLinkIA.DOM.Entidades;
 using AgroLinkIA.INF.Persistencia.Configuraciones;
 using Microsoft.EntityFrameworkCore;
+using AgroLinkIA.INF.Persistencia;
 
 namespace AgroLinkIA.INF.Persistencia
 {
-    public class DatosIniciales
+    public static class DatosIniciales
     {
         public static async Task SembrarAsync(AgroLinkDbContext contexto)
         {
+            // Si ya hay datos, no hacemos nada.
             if (await contexto.Cultivos.AnyAsync())
-            {
                 return;
-            }
 
-            var cultivos = new List<Cultivo>
-            {
-                new Cultivo
-                {
-                    Nombre="Maíz",
-                    Variedad = "Maíz Dulce Amarillo",
-                    HectareasSembradas = 140,
-                    FechaSiembra = new DateTime(2025, 1, 15),
-                    FechaCosechaEstimada = new DateTime(2025, 6, 15),
-                    Estado = "Activo",
-                    ColorHex = "#EF9F27",
-                    ZonaGeografica = "Villeta",
-                    Notas = "Excelente desarrollo vegetativo"
-                },
-                new Cultivo
-                {
-                    Nombre = "Trigo",
-                    Variedad = "Trigo Blando",
-                    HectareasSembradas = 120,
-                    FechaSiembra = new DateTime(2025, 2, 1),
-                    FechaCosechaEstimada = new DateTime(2025, 7, 1),
-                    Estado = "Activo",
-                    ColorHex = "#1D9E75",
-                    ZonaGeografica = "Girardot",
-                    Notas = "Riego programado cada 3 días"
-                }
-            };
+            Console.WriteLine("Sembrando datos iniciales...");
+
+            // Generamos 100 cultivos realistas colombianos.
+            var cultivos = GeneradorDatos.GenerarCultivos(100);
+
             await contexto.Cultivos.AddRangeAsync(cultivos);
             await contexto.SaveChangesAsync();
+
+            Console.WriteLine($"✅ {cultivos.Count} cultivos insertados correctamente.");
         }
     }
 }

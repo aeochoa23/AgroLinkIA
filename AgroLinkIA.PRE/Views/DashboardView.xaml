@@ -1,0 +1,370 @@
+﻿<!-- Archivo: DashboardView.xaml -->
+<!-- Ubicación: AgroLinkIA.Presentacion.WPF/Views/DashboardView.xaml -->
+
+<UserControl x:Class="AgroLinkIA.PRE.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource ColorFondoApp}">
+
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Tarjetas estadísticas -->
+            <RowDefinition Height="*"/>
+            <!-- Mapa + paneles laterales -->
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--         FILA 1 — TARJETAS DE ESTADÍSTICAS  -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Tarjeta 1: Área Total -->
+            <Border Grid.Column="0"
+                    Style="{StaticResource EstiloTarjetaDestacada}"
+                    Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="ÁREA CULTIVADA"
+                               Style="{StaticResource TextoEtiqueta}"
+                               Margin="0,0,0,6"/>
+                    <TextBlock Style="{StaticResource TextoValorGrande}"
+                               Foreground="{StaticResource ColorPrimario}">
+                        <Run Text="{Binding TotalHectareas, StringFormat={}{0:N0}}"/>
+                        <Run Text=" ha" FontSize="14"
+                             Foreground="{StaticResource ColorPrimarioClaro}"/>
+                    </TextBlock>
+                    <TextBlock Margin="0,4,0,0"
+                               Style="{StaticResource TextoEtiqueta}">
+                        <Run Text="▲ " Foreground="{StaticResource ColorPrimario}"/>
+                        <Run Text="{Binding TotalCultivos}"/>
+                        <Run Text=" cultivos registrados"
+                             Foreground="{StaticResource ColorTextoMuted}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Tarjeta 2: Cultivos Activos -->
+            <Border Grid.Column="1"
+                    Style="{StaticResource EstiloTarjeta}"
+                    Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="CULTIVOS ACTIVOS"
+                               Style="{StaticResource TextoEtiqueta}"
+                               Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding CultivosActivos}"
+                               Style="{StaticResource TextoValorGrande}"/>
+                    <TextBlock Margin="0,4,0,0"
+                               Style="{StaticResource TextoEtiqueta}">
+                        <Run Text="En producción normal"
+                             Foreground="{StaticResource ColorTextoMuted}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Tarjeta 3: En Riesgo -->
+            <Border Grid.Column="2"
+                    Style="{StaticResource EstiloTarjeta}"
+                    Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="EN RIESGO"
+                               Style="{StaticResource TextoEtiqueta}"
+                               Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding CultivosEnRiesgo}"
+                               Style="{StaticResource TextoValorGrande}"
+                               Foreground="{StaticResource ColorAmbar}"/>
+                    <TextBlock Margin="0,4,0,0"
+                               Style="{StaticResource TextoEtiqueta}">
+                        <Run Text="Requieren atención inmediata"
+                             Foreground="{StaticResource ColorTextoMuted}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Tarjeta 4: Última Actualización -->
+            <Border Grid.Column="3"
+                    Style="{StaticResource EstiloTarjeta}">
+                <StackPanel>
+                    <TextBlock Text="ACTUALIZACIÓN"
+                               Style="{StaticResource TextoEtiqueta}"
+                               Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding UltimaActualizacion}"
+                               FontSize="13"
+                               FontWeight="Medium"
+                               Foreground="{StaticResource ColorTextoBlanco}"/>
+                    <TextBlock Margin="0,4,0,0"
+                               Style="{StaticResource TextoEtiqueta}">
+                        <Run Text="● " Foreground="{StaticResource ColorPrimario}"/>
+                        <Run Text="Datos en tiempo real"
+                             Foreground="{StaticResource ColorTextoMuted}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--     FILA 2 — MAPA + PANELES LATERALES      -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.6*"/>
+                <!-- Mapa -->
+                <ColumnDefinition Width="*"/>
+                <!-- Panel lateral -->
+            </Grid.ColumnDefinitions>
+
+            <!-- ─────────────────────────────────── -->
+            <!--           PANEL DEL MAPA            -->
+            <!-- ─────────────────────────────────── -->
+            <Border Grid.Column="0"
+                    Style="{StaticResource EstiloTarjeta}"
+                    Margin="0,0,12,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Header -->
+                        <RowDefinition Height="*"/>
+                        <!-- Mapa -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Leyenda -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Header del mapa -->
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="🗺 Mapa de Cultivos"
+                                       Style="{StaticResource TextoTitulo}"
+                                       FontSize="13"/>
+                            <TextBlock Text="Vista por zonas geográficas"
+                                       Style="{StaticResource TextoSubtitulo}"
+                                       Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1"
+                                   Text="Ampliar →"
+                                   FontSize="10"
+                                   Foreground="{StaticResource ColorPrimario}"
+                                   VerticalAlignment="Center"
+                                   Cursor="Hand"/>
+                    </Grid>
+
+                    <!-- Área del mapa con cultivos dinámicos -->
+                    <Border Grid.Row="1"
+                            Background="#0A1A0F"
+                            BorderBrush="{StaticResource ColorBorde}"
+                            BorderThickness="0.5"
+                            CornerRadius="8">
+                        <Canvas x:Name="MapaCanvas"
+                                ClipToBounds="True">
+
+                            <!-- Fondo del mapa con grid -->
+                            <Rectangle Canvas.Left="0" Canvas.Top="0"
+                                       Width="2000" Height="2000"
+                                       Fill="#0A1A0F"/>
+
+                            <!-- Las zonas de cultivo se generan desde code-behind -->
+                            <!-- basadas en los datos reales de la base de datos   -->
+
+                        </Canvas>
+                    </Border>
+
+                    <!-- Leyenda dinámica -->
+                    <!-- Leyenda agrupada por tipo de cultivo -->
+                    <ItemsControl Grid.Row="2"
+              ItemsSource="{Binding CultivosAgrupados}"
+              Margin="0,10,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal"
+                        Margin="0,0,14,4">
+                                    <Border Width="10" Height="10"
+                        CornerRadius="2"
+                        Margin="0,0,5,0"
+                        VerticalAlignment="Center"
+                        Background="{Binding Color}"/>
+                                    <TextBlock FontSize="10"
+                           Foreground="{StaticResource ColorTextoSecundario}"
+                           VerticalAlignment="Center">
+                    <Run Text="{Binding Nombre}"/>
+                    <Run Text=" · "/>
+                    <Run Text="{Binding TotalHectareas, StringFormat={}{0:N0} ha}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </Grid>
+            </Border>
+
+            <!-- ─────────────────────────────────── -->
+            <!--         PANEL LATERAL DERECHO       -->
+            <!-- ─────────────────────────────────── -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Panel de cultivos registrados -->
+                <Border Grid.Row="0"
+                        Style="{StaticResource EstiloTarjeta}"
+                        Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="🌿 Cultivos Registrados"
+                                       Style="{StaticResource TextoTitulo}"
+                                       FontSize="12"/>
+                            <TextBlock Text="Ver todos →"
+                                       FontSize="10"
+                                       Foreground="{StaticResource ColorPrimario}"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Cursor="Hand"/>
+                        </Grid>
+
+                        <ItemsControl Grid.Row="1"
+                                      ItemsSource="{Binding Cultivos}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource ColorFondoTarjeta}"
+                                            BorderBrush="{StaticResource ColorBorde}"
+                                            BorderThickness="0.5"
+                                            CornerRadius="7"
+                                            Padding="10,8"
+                                            Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Indicador de color -->
+                                            <Border Grid.Column="0"
+                                                    Width="8" Height="8"
+                                                    CornerRadius="2"
+                                                    Margin="0,0,8,0"
+                                                    VerticalAlignment="Center">
+                                                <Border.Background>
+                                                    <SolidColorBrush
+                                                        Color="{Binding ColorHex,
+                                                        Converter={StaticResource StringToColorConverter}}"/>
+                                                </Border.Background>
+                                            </Border>
+
+                                            <!-- Nombre y zona -->
+                                            <StackPanel Grid.Column="1"
+                                                        VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Nombre}"
+                                                           FontSize="11"
+                                                           FontWeight="Medium"
+                                                           Foreground="{StaticResource ColorTextoBlanco}"/>
+                                                <TextBlock Text="{Binding ZonaGeografica}"
+                                                           FontSize="10"
+                                                           Foreground="{StaticResource ColorTextoMuted}"/>
+                                            </StackPanel>
+
+                                            <!-- Hectáreas -->
+                                            <TextBlock Grid.Column="2"
+                                                       FontSize="11"
+                                                       FontWeight="Medium"
+                                                       Foreground="{StaticResource ColorTextoBlanco}"
+                                                       VerticalAlignment="Center">
+                                                <Run Text="{Binding HectareasSembradas, StringFormat={}{0:N0}}"/>
+                                                <Run Text=" ha" FontSize="9"
+                                                     Foreground="{StaticResource ColorTextoMuted}"/>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <!-- Panel de estado del sistema -->
+                <Border Grid.Row="1"
+                        Style="{StaticResource EstiloTarjeta}">
+                    <StackPanel>
+                        <TextBlock Text="⚡ Estado del Sistema"
+                                   Style="{StaticResource TextoTitulo}"
+                                   FontSize="12"
+                                   Margin="0,0,0,12"/>
+
+                        <!-- Indicadores de estado -->
+                        <Border Background="{StaticResource ColorFondoTarjeta}"
+                                BorderBrush="{StaticResource ColorBorde}"
+                                BorderThickness="0.5"
+                                CornerRadius="7"
+                                Padding="10,8"
+                                Margin="0,0,0,6">
+                            <Grid>
+                                <TextBlock Text="Base de datos"
+                                           FontSize="11"
+                                           Foreground="{StaticResource ColorTextoSecundario}"/>
+                                <TextBlock Text="● Conectada"
+                                           FontSize="10"
+                                           Foreground="{StaticResource ColorPrimario}"
+                                           HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="{StaticResource ColorFondoTarjeta}"
+                                BorderBrush="{StaticResource ColorBorde}"
+                                BorderThickness="0.5"
+                                CornerRadius="7"
+                                Padding="10,8"
+                                Margin="0,0,0,6">
+                            <Grid>
+                                <TextBlock Text="Sincronización"
+                                           FontSize="11"
+                                           Foreground="{StaticResource ColorTextoSecundario}"/>
+                                <TextBlock Text="● Activa"
+                                           FontSize="10"
+                                           Foreground="{StaticResource ColorPrimario}"
+                                           HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="{StaticResource ColorFondoTarjeta}"
+                                BorderBrush="{StaticResource ColorBorde}"
+                                BorderThickness="0.5"
+                                CornerRadius="7"
+                                Padding="10,8">
+                            <Grid>
+                                <TextBlock Text="Asistente IA"
+                                           FontSize="11"
+                                           Foreground="{StaticResource ColorTextoSecundario}"/>
+                                <TextBlock Text="● En línea"
+                                           FontSize="10"
+                                           Foreground="{StaticResource ColorPrimario}"
+                                           HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Border>
+
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

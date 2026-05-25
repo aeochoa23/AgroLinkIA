@@ -59,8 +59,12 @@ namespace AgroLinkIA.PRE.ViewModels
             set { _cargando = value; NotificarCambio(); }
         }
 
-        public ObservableCollection<Cultivo> Cultivos { get; set; } = new ();
+        public ObservableCollection<Cultivo> Cultivos { get; set; } = new();
+        
+        public ObservableCollection<CultivoResumen> CultivosAgrupados { get; set; } = new();
 
+        
+        
         public DashboardViewModel(IServicioDashboard servicioDashboard)
         {
             _servicioDashboard = servicioDashboard;
@@ -80,7 +84,30 @@ namespace AgroLinkIA.PRE.ViewModels
             Cultivos.Clear();
             foreach (var c in resumen.Cultivos)
                 Cultivos.Add(c);
+
+            var agrupados = resumen.Cultivos
+            .GroupBy(c => c.Nombre)
+            .Select(g => new CultivoResumen
+            {
+                Nombre = g.Key,
+                TotalHectareas = g.Sum(c => c.HectareasSembradas),
+                Color = g.First().ColorHex
+            })
+            .OrderByDescending(c => c.TotalHectareas)
+            .ToList();
+
+            CultivosAgrupados.Clear();
+            foreach (var item in agrupados)
+                CultivosAgrupados.Add(item);
+
             Cargando = false;
         }
+    }
+    // Clase auxiliar para la leyenda agrupada
+    public class CultivoResumen
+    {
+        public string Nombre { get; set; } = "";
+        public decimal TotalHectareas { get; set; }
+        public string Color { get; set; } = "#1D9E75";
     }
 }
