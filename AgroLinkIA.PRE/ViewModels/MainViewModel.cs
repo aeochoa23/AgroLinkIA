@@ -1,5 +1,4 @@
-﻿using AgroLinkIA.APL.Interfaces;
-using AgroLinkIA.PRE.ViewModels;
+using AgroLinkIA.APL.Interfaces;
 using AgroLinkIA.PRE.Views;
 using Microsoft.EntityFrameworkCore.Metadata;
 using System;
@@ -8,8 +7,6 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Input;
-using AgroLinkIA.APL.Interfaces;
-using AgroLinkIA.PRE.Views;
 
 namespace AgroLinkIA.PRE.ViewModels
 {
@@ -22,9 +19,6 @@ namespace AgroLinkIA.PRE.ViewModels
     {
         // ────────────────────────────────────────────────────
         // INOTIFYPROPERTYCHANGED
-        // Esta interfaz le dice a WPF: "cuando una propiedad
-        // cambie, actualiza la pantalla automáticamente".
-        // Es la base del binding en MVVM.
         // ────────────────────────────────────────────────────
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -35,8 +29,6 @@ namespace AgroLinkIA.PRE.ViewModels
 
         // ────────────────────────────────────────────────────
         // VISTA ACTUAL
-        // Esta propiedad contiene el ViewModel del módulo activo.
-        // El ContentControl en MainWindow la muestra automáticamente.
         // ────────────────────────────────────────────────────
         private object _vistaActual = new();
         public object VistaActual
@@ -45,29 +37,42 @@ namespace AgroLinkIA.PRE.ViewModels
             set
             {
                 _vistaActual = value;
-                NotificarCambio(); // Le avisa a WPF que redibuje
+                NotificarCambio();
             }
         }
+
         private readonly DashboardViewModel _dashboardViewModel;
         private readonly CultivosViewModel _cultivosViewModel;
+        private readonly ClimaViewModel _climaViewModel;
+        private readonly PreciosViewModel _preciosViewModel;
+        private readonly EstadisticasViewModel _estadisticasViewModel;
+        private readonly ChatbotViewModel _chatbotViewModel;
         private readonly IServicioCultivo _servicioCultivo;
 
         public MainViewModel(
             DashboardViewModel dashboardViewModel,
             CultivosViewModel cultivosViewModel,
+            ClimaViewModel climaViewModel,
+            PreciosViewModel preciosViewModel,
+            EstadisticasViewModel estadisticasViewModel,
+            ChatbotViewModel chatbotViewModel,
             IServicioCultivo servicioCultivo)
         {
             _dashboardViewModel = dashboardViewModel;
             _cultivosViewModel = cultivosViewModel;
+            _climaViewModel = climaViewModel;
+            _preciosViewModel = preciosViewModel;
+            _estadisticasViewModel = estadisticasViewModel;
+            _chatbotViewModel = chatbotViewModel;
             _servicioCultivo = servicioCultivo;
 
-            NavDashboardCommand = new RelayCommand(() => NavegarA("Dashboard"));
-            NavCultivosCommand = new RelayCommand(() => NavegarA("Cultivos"));
-            NavProduccionCommand = new RelayCommand(() => NavegarA("Produccion"));
-            NavClimaCommand = new RelayCommand(() => NavegarA("Clima"));
-            NavPreciosCommand = new RelayCommand(() => NavegarA("Precios"));
+            NavDashboardCommand    = new RelayCommand(() => NavegarA("Dashboard"));
+            NavCultivosCommand     = new RelayCommand(() => NavegarA("Cultivos"));
+            NavProduccionCommand   = new RelayCommand(() => NavegarA("Produccion"));
+            NavClimaCommand        = new RelayCommand(() => NavegarA("Clima"));
+            NavPreciosCommand      = new RelayCommand(() => NavegarA("Precios"));
             NavEstadisticasCommand = new RelayCommand(() => NavegarA("Estadisticas"));
-            NavChatbotCommand = new RelayCommand(() => NavegarA("Chatbot"));
+            NavChatbotCommand      = new RelayCommand(() => NavegarA("Chatbot"));
 
             NavegarA("Dashboard");
         }
@@ -79,40 +84,29 @@ namespace AgroLinkIA.PRE.ViewModels
         public string TituloSeccion
         {
             get => _tituloSeccion;
-            set
-            {
-                _tituloSeccion = value;
-                NotificarCambio();
-            }
+            set { _tituloSeccion = value; NotificarCambio(); }
         }
 
         private string _subtituloSeccion = "Temporada 2026 — Cooperativa AgroLink";
         public string SubtituloSeccion
         {
             get => _subtituloSeccion;
-            set
-            {
-                _subtituloSeccion = value;
-                NotificarCambio();
-            }
+            set { _subtituloSeccion = value; NotificarCambio(); }
         }
 
         // ────────────────────────────────────────────────────
         // COMANDOS DE NAVEGACIÓN
-        // Cada botón del menú ejecuta uno de estos comandos.
         // ────────────────────────────────────────────────────
-        public ICommand NavDashboardCommand { get; }
-        public ICommand NavCultivosCommand { get; }
-        public ICommand NavProduccionCommand { get; }
-        public ICommand NavClimaCommand { get; }
-        public ICommand NavPreciosCommand { get; }
+        public ICommand NavDashboardCommand    { get; }
+        public ICommand NavCultivosCommand     { get; }
+        public ICommand NavProduccionCommand   { get; }
+        public ICommand NavClimaCommand        { get; }
+        public ICommand NavPreciosCommand      { get; }
         public ICommand NavEstadisticasCommand { get; }
-        public ICommand NavChatbotCommand { get; }
-
+        public ICommand NavChatbotCommand      { get; }
 
         // ────────────────────────────────────────────────────
         // MÉTODO DE NAVEGACIÓN
-        // Decide qué vista cargar según el nombre del módulo.
         // ────────────────────────────────────────────────────
         private void NavegarA(string modulo)
         {
@@ -120,21 +114,25 @@ namespace AgroLinkIA.PRE.ViewModels
 
             VistaActual = modulo switch
             {
-                "Dashboard" => new DashboardView(_dashboardViewModel),
-                "Cultivos" => CrearVistaCultivos(),
-                _ => (object)modulo
+                "Dashboard"    => new DashboardView(_dashboardViewModel),
+                "Cultivos"     => CrearVistaCultivos(),
+                "Clima"        => new ClimaView(_climaViewModel),
+                "Precios"      => new PreciosView(_preciosViewModel),
+                "Estadisticas" => new EstadisticasView(_estadisticasViewModel),
+                "Chatbot"      => new ChatbotView(_chatbotViewModel),
+                _              => (object)modulo
             };
 
             SubtituloSeccion = modulo switch
             {
-                "Dashboard" => "Temporada 2026 — Cooperativa AgroLink",
-                "Cultivos" => "Gestión de cultivos registrados",
-                "Produccion" => "Control de producción agrícola",
-                "Clima" => "Monitoreo climático en tiempo real",
-                "Precios" => "Precios del mercado agrícola",
+                "Dashboard"    => "Temporada 2026 — Cooperativa AgroLink",
+                "Cultivos"     => "Gestión de cultivos registrados",
+                "Produccion"   => "Control de producción agrícola",
+                "Clima"        => "Monitoreo climático en tiempo real",
+                "Precios"      => "Precios del mercado agrícola",
                 "Estadisticas" => "Informes y estadísticas",
-                "Chatbot" => "Asistente inteligente AgroLink IA",
-                _ => ""
+                "Chatbot"      => "Asistente inteligente AgroLink IA",
+                _              => ""
             };
         }
 
@@ -144,7 +142,7 @@ namespace AgroLinkIA.PRE.ViewModels
             _ = _cultivosViewModel.CargarCultivosAsync();
             return vista;
         }
-
-
     }
 }
+
+

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -14,8 +14,12 @@ namespace AgroLinkIA.APL.Configuracion
             this IServiceCollection servicios)
         {
             servicios.AddScoped<IServicioCultivo, ServicioCultivo>();
-
             servicios.AddScoped<IServicioDashboard, ServicioDashboard>();
+
+            // Nuevos servicios de módulos adicionales
+            servicios.AddSingleton<IServicioClima, ServicioClima>();
+            servicios.AddSingleton<IServicioPrecios, ServicioPrecios>();
+            servicios.AddSingleton<IServicioChatbot, ServicioChatbot>();
 
             return servicios;
         }

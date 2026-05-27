@@ -1,0 +1,274 @@
+<UserControl x:Class="AgroLinkIA.PRE.Views.ClimaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource ColorFondoApp}">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Selector de Zona -->
+            <RowDefinition Height="*"/>
+            <!-- Contenido Principal -->
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera de Selección -->
+        <Border Grid.Row="0"
+                Style="{StaticResource EstiloTarjeta}"
+                Padding="16,12" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="Monitoreo Climático en Tiempo Real"
+                               Style="{StaticResource TextoTitulo}"
+                               FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="Seleccione la zona de sus cultivos para consultar el pronóstico agrometeorológico."
+                               Style="{StaticResource TextoSubtitulo}"
+                               FontSize="11" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <!-- Selector de Zona -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Zona agrícola:"
+                               Foreground="{StaticResource ColorTextoSecundario}"
+                               FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <ComboBox ItemsSource="{Binding Zonas}"
+                              SelectedItem="{Binding ZonaSeleccionada, Mode=TwoWay}"
+                              Width="180" Height="36" FontSize="12"
+                              Background="{StaticResource ColorFondoTarjeta}"
+                              Foreground="{StaticResource ColorTextoBlanco}"
+                              BorderBrush="{StaticResource ColorBorde}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Contenido principal -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Panel de Clima Actual -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="1.8*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Panel Izquierdo: Temperatura y Medidores -->
+                <Border Grid.Column="0" Style="{StaticResource EstiloTarjeta}" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <!-- Icono y Condición -->
+                            <RowDefinition Height="*"/>
+                            <!-- Temperatura -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Detalles H/V -->
+                        </Grid.RowDefinitions>
+
+                        <!-- Icono y Condición -->
+                        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,10,0,10">
+                            <TextBlock Text="{Binding ClimaActual.Icono}"
+                                       FontSize="76" HorizontalAlignment="Center"
+                                       RenderTransformOrigin="0.5,0.5">
+                                <TextBlock.RenderTransform>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+                            <TextBlock Text="{Binding ClimaActual.Condicion}"
+                                       FontSize="18" FontWeight="Medium"
+                                       Foreground="{StaticResource ColorTextoBlanco}"
+                                       HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            <TextBlock Text="Clima en su Parcela"
+                                       Style="{StaticResource TextoEtiqueta}"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Temperatura Grande -->
+                        <TextBlock Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,10">
+                            <Run Text="{Binding ClimaActual.Temperatura, StringFormat={}{0:N1}}"
+                                 FontSize="58" FontWeight="Bold"
+                                 Foreground="{StaticResource ColorTextoBlanco}"/>
+                            <Run Text="°C" FontSize="26" FontWeight="SemiBold"
+                                 Foreground="{StaticResource ColorPrimario}"/>
+                        </TextBlock>
+
+                        <!-- Detalles de Humedad y Viento -->
+                        <Grid Grid.Row="2" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="1"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Humedad -->
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                <TextBlock Text="💧 Humedad" Style="{StaticResource TextoEtiqueta}" HorizontalAlignment="Center"/>
+                                <TextBlock FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{StaticResource ColorTextoBlanco}"
+                                           HorizontalAlignment="Center" Margin="0,4,0,0">
+                                    <Run Text="{Binding ClimaActual.Humedad, StringFormat={}{0:N0}}"/>
+                                    <Run Text="%" FontSize="11" Foreground="{StaticResource ColorTextoSecundario}"/>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <!-- Divisor vertical -->
+                            <Border Grid.Column="1" Background="{StaticResource ColorBorde}" Height="26" VerticalAlignment="Center"/>
+
+                            <!-- Viento -->
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                <TextBlock Text="💨 Viento" Style="{StaticResource TextoEtiqueta}" HorizontalAlignment="Center"/>
+                                <TextBlock FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{StaticResource ColorTextoBlanco}"
+                                           HorizontalAlignment="Center" Margin="0,4,0,0">
+                                    <Run Text="{Binding ClimaActual.VientoKmH, StringFormat={}{0:N1}}"/>
+                                    <Run Text=" km/h" FontSize="11" Foreground="{StaticResource ColorTextoSecundario}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Panel Derecho: Recomendaciones y Gráficos/Consejos -->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Recomendación Especial -->
+                        <RowDefinition Height="*"/>
+                        <!-- Alertas/Tips -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Recomendación Agrícola Especial -->
+                    <Border Grid.Row="0" Style="{StaticResource EstiloTarjetaDestacada}" Padding="16" Margin="0,0,0,10">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="💡" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Recomendación Agrotécnica"
+                                           FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource ColorPrimario}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding ClimaActual.RecomendacionAgricola}"
+                                       FontSize="12" Foreground="{StaticResource ColorTextoBlanco}"
+                                       TextWrapping="Wrap" LineHeight="18" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Tips y Planificación Semanal -->
+                    <Border Grid.Row="1" Style="{StaticResource EstiloTarjeta}" Padding="16">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Calendario de Planificación de Labores"
+                                       Style="{StaticResource TextoTitulo}" FontSize="13" Margin="0,0,0,10"/>
+
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="🚜" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Preparación del Suelo" FontSize="12" FontWeight="Medium" Foreground="{StaticResource ColorTextoBlanco}"/>
+                                            <TextBlock Text="Evite arar terrenos con humedad mayor a 80% para prevenir compactación y pérdida de aireación."
+                                                       FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="🧪" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Aplicación de Nutrientes" FontSize="12" FontWeight="Medium" Foreground="{StaticResource ColorTextoBlanco}"/>
+                                            <TextBlock Text="Fertilice por la mañana si hay viento menor a 8 km/h. Evite aplicar si hay lluvia inminente."
+                                                       FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="🛡️" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Control Fitosanitario" FontSize="12" FontWeight="Medium" Foreground="{StaticResource ColorTextoBlanco}"/>
+                                            <TextBlock Text="Humedades altas prolongadas favorecen plagas fúngicas. Realice inspección detallada foliar."
+                                                       FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- Panel de Pronóstico Semanal (5 Días) -->
+            <Border Grid.Row="1" Style="{StaticResource EstiloTarjeta}" Padding="16" Margin="0,10,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Pronóstico para los Próximos 5 Días"
+                               Style="{StaticResource TextoTitulo}" FontSize="13" Margin="0,0,0,12"/>
+
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding ClimaActual.PronosticoSemanal}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="5"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource ColorBorde}"
+                                        BorderThickness="0.5" CornerRadius="8"
+                                        Background="{StaticResource ColorFondoTarjeta}"
+                                        Padding="10" Margin="4,0">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="{Binding Dia}"
+                                                   FontWeight="SemiBold" FontSize="12"
+                                                   Foreground="{StaticResource ColorTextoBlanco}"
+                                                   HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Icono}"
+                                                   FontSize="32" Margin="0,6"
+                                                   HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Condicion}"
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource ColorTextoSecundario}"
+                                                   HorizontalAlignment="Center"
+                                                   TextAlignment="Center" Height="26"
+                                                   TextWrapping="Wrap"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
+                                            <TextBlock Text="{Binding TempMin, StringFormat={}{0:N0}°}"
+                                                       FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" Margin="0,0,4,0"/>
+                                            <TextBlock Text="/" FontSize="11" Foreground="{StaticResource ColorTextoMuted}"/>
+                                            <TextBlock Text="{Binding TempMax, StringFormat={}{0:N0}°}"
+                                                       FontSize="11" Foreground="{StaticResource ColorPrimario}" FontWeight="Medium" Margin="4,0,0,0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

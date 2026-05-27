@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore.Design;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using AgroLinkIA.INF.Persistencia;
 
 
 namespace AgroLinkIA.INF.Persistencia
@@ -15,7 +16,7 @@ namespace AgroLinkIA.INF.Persistencia
             var opciones = new DbContextOptionsBuilder<AgroLinkDbContext>();
 
             opciones.UseSqlServer(
-                "Server=(localdb)\\MSSQLLocalDB;Database=AgroLinkIA;Trusted_Connection=True;TrustServerCertificate=True;"
+                "Server=ALE\\SQLEXPRESS;Database=AgroLinkIA;Trusted_Connection=True;TrustServerCertificate=True;"
             );
 
             return new AgroLinkDbContext(opciones.Options);

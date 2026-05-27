@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\aeoch\Documents\Proyectos\AgroLinkIA\AgroLinkIA.PRE\App.xaml
-5-106541944
+9-1858370337
 221101211914
-141978629427
-261-1961568914
-Estilos.xaml;MainWindow.xaml;Views\CultivoFormView.xaml;Views\CultivosView.xaml;Views\DashboardView.xaml;
+222137686010
+263-620152205
+Estilos.xaml;MainWindow.xaml;Views\ChatbotView.xaml;Views\ClimaView.xaml;Views\CultivoFormView.xaml;Views\CultivosView.xaml;Views\DashboardView.xaml;Views\EstadisticasView.xaml;Views\PreciosView.xaml;
 
 False
 

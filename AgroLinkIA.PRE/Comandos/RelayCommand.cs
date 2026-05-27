@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Input;
@@ -35,5 +35,36 @@ namespace AgroLinkIA.PRE.ViewModels
         // Fuerza la re-evaluación de CanExecute
         public void RaiseCanExecuteChanged()
             => CommandManager.InvalidateRequerySuggested();
+    }
+
+    public class RelayCommand<T> : ICommand
+    {
+        private readonly Action<T> _accion;
+        private readonly Func<T, bool>? _puedeEjecutar;
+
+        public RelayCommand(Action<T> accion, Func<T, bool>? puedeEjecutar = null)
+        {
+            _accion = accion;
+            _puedeEjecutar = puedeEjecutar;
+        }
+
+        public bool CanExecute(object? parameter)
+        {
+            if (_puedeEjecutar == null) return true;
+            if (parameter == null) return true;
+            return _puedeEjecutar((T)parameter);
+        }
+
+        public void Execute(object? parameter)
+        {
+            if (parameter != null)
+                _accion((T)parameter);
+        }
+
+        public event EventHandler? CanExecuteChanged
+        {
+            add => CommandManager.RequerySuggested += value;
+            remove => CommandManager.RequerySuggested -= value;
+        }
     }
 }

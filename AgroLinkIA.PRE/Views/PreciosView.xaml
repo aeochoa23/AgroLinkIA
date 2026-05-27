@@ -1,0 +1,301 @@
+<UserControl x:Class="AgroLinkIA.PRE.Views.PreciosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource ColorFondoApp}">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Cabecera -->
+            <RowDefinition Height="Auto"/>
+            <!-- Destacados -->
+            <RowDefinition Height="*"/>
+            <!-- Tabla de Precios -->
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════ -->
+        <!--              CABECERA               -->
+        <!-- ═══════════════════════════════════ -->
+        <Border Grid.Row="0"
+                Style="{StaticResource EstiloTarjeta}"
+                Padding="16,12" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="Precios del Mercado Agrícola"
+                               Style="{StaticResource TextoTitulo}"
+                               FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="Consulta de cotizaciones mayoristas nacionales en tiempo real (Corabastos y Bolsa Agrícola)."
+                               Style="{StaticResource TextoSubtitulo}"
+                               FontSize="11" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <!-- Campo de Búsqueda -->
+                <Border Grid.Column="1"
+                        Background="{StaticResource ColorFondoTarjeta}"
+                        BorderBrush="{StaticResource ColorBorde}"
+                        BorderThickness="0.5" CornerRadius="6"
+                        Width="220" Padding="10,0" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="🔍" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0" Opacity="0.5"/>
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding TextoBusqueda, UpdateSourceTrigger=PropertyChanged}"
+                                 Background="Transparent" BorderThickness="0"
+                                 Foreground="{StaticResource ColorTextoBlanco}"
+                                 FontSize="12" Height="32" VerticalContentAlignment="Center">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox">
+                                    <Style.Resources>
+                                        <VisualBrush x:Key="HintBrush" TileMode="None" Opacity="0.4" Stretch="None" AlignmentX="Left">
+                                            <VisualBrush.Visual>
+                                                <TextBlock Text="Buscar producto o mercado..." FontSize="12" Foreground="{StaticResource ColorTextoMuted}"/>
+                                            </VisualBrush.Visual>
+                                        </VisualBrush>
+                                    </Style.Resources>
+                                    <Style.Triggers>
+                                        <Trigger Property="Text" Value="">
+                                            <Setter Property="Background" Value="{StaticResource HintBrush}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+                    </Grid>
+                </Border>
+
+                <!-- Botón Refrescar -->
+                <Button Grid.Column="2"
+                        Command="{Binding RefrescarCommand}"
+                        Height="34" Padding="14,0" Cursor="Hand" VerticalAlignment="Center">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{StaticResource ColorPrimario}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="↻" FontSize="14" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                        <TextBlock Text=" Actualizar" FontSize="12" FontWeight="Medium" Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- ═══════════════════════════════════ -->
+        <!--             DESTACADOS              -->
+        <!-- ═══════════════════════════════════ -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Mayor Alza -->
+            <Border Grid.Column="0" Style="{StaticResource EstiloTarjetaDestacada}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="MAYOR ALZA DE LA JORNADA" Style="{StaticResource TextoEtiqueta}"/>
+                        <TextBlock Text="{Binding MayorAlza.Producto}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTextoBlanco}" Margin="0,4,0,0"/>
+                        <TextBlock FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" Margin="0,2,0,0">
+                            <Run Text="Precio actual: "/>
+                            <Run Text="{Binding MayorAlza.PrecioActual, StringFormat={}${0:N0}}" FontWeight="Medium" Foreground="{StaticResource ColorTextoBlanco}"/>
+                            <Run Text=" / "/>
+                            <Run Text="{Binding MayorAlza.Unidad}"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock Text="📈" FontSize="26" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding MayorAlza.VariacionPorcentaje, StringFormat={}+{0:N2}%}"
+                                   FontSize="15" FontWeight="Bold" Foreground="{StaticResource ColorPrimario}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Mayor Baja -->
+            <Border Grid.Column="2" Style="{StaticResource EstiloTarjeta}" BorderBrush="{StaticResource ColorRojo}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="MAYOR DESCUENTO / DEPRECIACIÓN" Style="{StaticResource TextoEtiqueta}" Foreground="{StaticResource ColorTextoSecundario}"/>
+                        <TextBlock Text="{Binding MayorBaja.Producto}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTextoBlanco}" Margin="0,4,0,0"/>
+                        <TextBlock FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" Margin="0,2,0,0">
+                            <Run Text="Precio actual: "/>
+                            <Run Text="{Binding MayorBaja.PrecioActual, StringFormat={}${0:N0}}" FontWeight="Medium" Foreground="{StaticResource ColorTextoBlanco}"/>
+                            <Run Text=" / "/>
+                            <Run Text="{Binding MayorBaja.Unidad}"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock Text="📉" FontSize="26" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding MayorBaja.VariacionPorcentaje, StringFormat={}{0:N2}%}"
+                                   FontSize="15" FontWeight="Bold" Foreground="{StaticResource ColorRojo}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ═══════════════════════════════════ -->
+        <!--         TABLA DE COTIZACIONES       -->
+        <!-- ═══════════════════════════════════ -->
+        <Border Grid.Row="2" Style="{StaticResource EstiloTarjeta}" Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Encabezado de Tabla -->
+                <Border Grid.Row="0" Background="#0F2318" BorderBrush="{StaticResource ColorBorde}" BorderThickness="0,0,0,0.5" Padding="14,10" CornerRadius="10,10,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <!-- Producto -->
+                            <ColumnDefinition Width="130"/>
+                            <!-- Mercado -->
+                            <ColumnDefinition Width="140"/>
+                            <!-- Precio Actual -->
+                            <ColumnDefinition Width="110"/>
+                            <!-- Unidad -->
+                            <ColumnDefinition Width="110"/>
+                            <!-- Tendencia -->
+                            <ColumnDefinition Width="110"/>
+                            <!-- Variación -->
+                            <ColumnDefinition Width="*"/>
+                            <!-- Rango Semanal -->
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="PRODUCTO" Style="{StaticResource TextoEtiqueta}" FontSize="10"/>
+                        <TextBlock Grid.Column="1" Text="MERCADO" Style="{StaticResource TextoEtiqueta}" FontSize="10"/>
+                        <TextBlock Grid.Column="2" Text="PRECIO" Style="{StaticResource TextoEtiqueta}" FontSize="10"/>
+                        <TextBlock Grid.Column="3" Text="UNIDAD" Style="{StaticResource TextoEtiqueta}" FontSize="10"/>
+                        <TextBlock Grid.Column="4" Text="TENDENCIA" Style="{StaticResource TextoEtiqueta}" FontSize="10"/>
+                        <TextBlock Grid.Column="5" Text="VARIACIÓN" Style="{StaticResource TextoEtiqueta}" FontSize="10"/>
+                        <TextBlock Grid.Column="6" Text="RANGO SEMANAL (MÍN - MÁX)" Style="{StaticResource TextoEtiqueta}" FontSize="10"/>
+                    </Grid>
+                </Border>
+
+                <!-- Listado -->
+                <ListView Grid.Row="1" ItemsSource="{Binding Productos}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="14,0"/>
+                            <Setter Property="Height" Value="42"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#1E2535"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Producto -->
+                                <TextBlock Grid.Column="0" Text="{Binding Producto}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource ColorTextoBlanco}" VerticalAlignment="Center"/>
+
+                                <!-- Mercado -->
+                                <TextBlock Grid.Column="1" Text="{Binding MercadoPrincipal}" FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" VerticalAlignment="Center"/>
+
+                                <!-- Precio -->
+                                <TextBlock Grid.Column="2" Text="{Binding PrecioActual, StringFormat={}${0:N0}}" FontSize="12" FontWeight="Medium" Foreground="{StaticResource ColorTextoBlanco}" VerticalAlignment="Center"/>
+
+                                <!-- Unidad -->
+                                <TextBlock Grid.Column="3" Text="{Binding Unidad}" FontSize="11" Foreground="{StaticResource ColorTextoSecundario}" VerticalAlignment="Center"/>
+
+                                <!-- Tendencia -->
+                                <Border Grid.Column="4" CornerRadius="4" Padding="6,2" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="#1E2535"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Tendencia}" Value="Alcista">
+                                                    <Setter Property="Background" Value="#0F2318"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Tendencia}" Value="Bajista">
+                                                    <Setter Property="Background" Value="#2D1515"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding IconoTendencia}" FontSize="10" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{Binding Tendencia}" FontSize="10" FontWeight="Medium">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource ColorTextoSecundario}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tendencia}" Value="Alcista">
+                                                            <Setter Property="Foreground" Value="{StaticResource ColorPrimario}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Tendencia}" Value="Bajista">
+                                                            <Setter Property="Foreground" Value="{StaticResource ColorRojo}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Variación -->
+                                <TextBlock Grid.Column="5" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{Binding VariacionPorcentaje, StringFormat={}{0:N2}%}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource ColorTextoSecundario}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Tendencia}" Value="Alcista">
+                                                    <Setter Property="Text" Value="{Binding VariacionPorcentaje, StringFormat={}+{0:N2}%}"/>
+                                                    <Setter Property="Foreground" Value="{StaticResource ColorPrimario}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Tendencia}" Value="Bajista">
+                                                    <Setter Property="Foreground" Value="{StaticResource ColorRojo}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <!-- Rango Semanal -->
+                                <StackPanel Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding PrecioMinimoSemana, StringFormat={}${0:N0}}" FontSize="11" Foreground="{StaticResource ColorTextoSecundario}"/>
+                                    <TextBlock Text="  -  " FontSize="11" Foreground="{StaticResource ColorTextoMuted}"/>
+                                    <TextBlock Text="{Binding PrecioMaximoSemana, StringFormat={}${0:N0}}" FontSize="11" Foreground="{StaticResource ColorPrimario}" FontWeight="Medium"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

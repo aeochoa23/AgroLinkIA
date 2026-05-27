@@ -1,0 +1,225 @@
+<UserControl x:Class="AgroLinkIA.PRE.Views.EstadisticasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource ColorFondoApp}">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Cabecera -->
+            <RowDefinition Height="Auto"/>
+            <!-- KPIs -->
+            <RowDefinition Height="*"/>
+            <!-- Gráficos -->
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera -->
+        <Border Grid.Row="0" Style="{StaticResource EstiloTarjeta}" Padding="16,12" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Panel de Analítica Agrícola" Style="{StaticResource TextoTitulo}" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock Text="Información estadística global, distribución y proyecciones de su finca." Style="{StaticResource TextoSubtitulo}" FontSize="11" Margin="0,2,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- KPIs Principales -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Total Cultivos -->
+            <Border Grid.Column="0" Style="{StaticResource EstiloTarjeta}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🌿" FontSize="22" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <StackPanel>
+                        <TextBlock Text="{Binding TotalCultivos}" Style="{StaticResource TextoValorGrande}" Foreground="{StaticResource ColorPrimario}"/>
+                        <TextBlock Text="cultivos totales" Style="{StaticResource TextoEtiqueta}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Hectáreas Totales -->
+            <Border Grid.Column="2" Style="{StaticResource EstiloTarjetaDestacada}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🗺" FontSize="22" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource TextoValorGrande}" Foreground="White">
+                            <Run Text="{Binding TotalHectareas, StringFormat={}{0:N0}}"/>
+                            <Run Text=" ha" FontSize="12" Foreground="{StaticResource ColorPrimarioClaro}"/>
+                        </TextBlock>
+                        <TextBlock Text="área total sembrada" Style="{StaticResource TextoEtiqueta}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Promedio Hectáreas -->
+            <Border Grid.Column="4" Style="{StaticResource EstiloTarjeta}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📊" FontSize="22" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource TextoValorGrande}">
+                            <Run Text="{Binding PromedioHectareas, StringFormat={}{0:N1}}"/>
+                            <Run Text=" ha" FontSize="12" Foreground="{StaticResource ColorTextoSecundario}"/>
+                        </TextBlock>
+                        <TextBlock Text="área promedio de lote" Style="{StaticResource TextoEtiqueta}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Zonas -->
+            <Border Grid.Column="6" Style="{StaticResource EstiloTarjeta}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📍" FontSize="22" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <StackPanel>
+                        <TextBlock Text="{Binding ZonasActivas}" Style="{StaticResource TextoValorGrande}"/>
+                        <TextBlock Text="zonas geográficas" Style="{StaticResource TextoEtiqueta}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Contenedor de Gráficos -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <!-- Gráfico Estado -->
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="1.9*"/>
+                <!-- Gráfico Barras -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Distribución por Estado de Cultivo -->
+            <Border Grid.Column="0" Style="{StaticResource EstiloTarjeta}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Cultivos por Estado de Producción" Style="{StaticResource TextoTitulo}" FontSize="13" Margin="0,0,0,12"/>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding EstadoStats}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,14">
+                                        <Grid>
+                                            <TextBlock Text="{Binding Estado}" FontSize="11" FontWeight="Medium" Foreground="{StaticResource ColorTextoBlanco}"/>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding Cantidad, StringFormat={}{0} lotes}" FontSize="10" Foreground="{StaticResource ColorTextoSecundario}" Margin="0,0,8,0"/>
+                                                <TextBlock Text="{Binding Porcentaje, StringFormat={}{0}%}" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource ColorTextoBlanco}"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- Progress Bar Estilizada -->
+                                        <ProgressBar Value="{Binding Porcentaje}" Maximum="100" Height="8" BorderThickness="0" Background="{StaticResource ColorBorde}" Margin="0,4,0,0">
+                                            <ProgressBar.Foreground>
+                                                <SolidColorBrush Color="{Binding ColorHex, Converter={StaticResource StringToColorConverter}}"/>
+                                            </ProgressBar.Foreground>
+                                        </ProgressBar>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Gráfico de Barras: Hectáreas por Cultivo (Top 6) -->
+            <Border Grid.Column="2" Style="{StaticResource EstiloTarjeta}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Título -->
+                        <RowDefinition Height="*"/>
+                        <!-- Eje Y y Barras -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Eje X (Etiquetas) -->
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Top 6 Cultivos con Mayor Extensión Sembrada (ha)" Style="{StaticResource TextoTitulo}" FontSize="13" Margin="0,0,0,10"/>
+
+                    <!-- Área de Gráfico -->
+                    <Grid Grid.Row="1" Margin="10,16,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Líneas de Guía de Fondo -->
+                        <Grid Grid.Row="0" Panel.ZIndex="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" BorderBrush="{StaticResource ColorBorde}" BorderThickness="0,0,0,0.5"/>
+                            <Border Grid.Row="1" BorderBrush="{StaticResource ColorBorde}" BorderThickness="0,0,0,0.5"/>
+                            <Border Grid.Row="2" BorderBrush="{StaticResource ColorBorde}" BorderThickness="0,0,0,0.5"/>
+                            <Border Grid.Row="3" BorderBrush="{StaticResource ColorBorde}" BorderThickness="0,0,0,0.5"/>
+                        </Grid>
+
+                        <!-- Barras Vectoriales -->
+                        <ItemsControl Grid.Row="0" ItemsSource="{Binding CultivoStats}" Panel.ZIndex="1" VerticalAlignment="Bottom">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="6" Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid VerticalAlignment="Bottom">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <!-- Valor -->
+                                            <RowDefinition Height="*"/>
+                                            <!-- Barra -->
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Valor Hectáreas -->
+                                        <TextBlock Grid.Row="0" Text="{Binding Hectareas, StringFormat={}{0:N0} ha}"
+                                                   FontSize="9" FontWeight="SemiBold" Foreground="{StaticResource ColorTextoSecundario}"
+                                                   HorizontalAlignment="Center" Margin="0,0,0,4"/>
+
+                                        <!-- Barra Física -->
+                                        <Border Grid.Row="1" Height="{Binding AlturaBarra}" Width="26" CornerRadius="4,4,0,0" HorizontalAlignment="Center">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                    <GradientStop Color="{Binding ColorHex, Converter={StaticResource StringToColorConverter}}" Offset="0"/>
+                                                    <GradientStop Color="#0D1117" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+
+                    <!-- Eje X (Etiquetas del Cultivo) -->
+                    <ItemsControl Grid.Row="2" ItemsSource="{Binding CultivoStats}" Margin="10,6,10,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="6" Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Cultivo}" FontSize="10" FontWeight="Medium"
+                                           Foreground="{StaticResource ColorTextoSecundario}"
+                                           HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

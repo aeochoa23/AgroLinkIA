@@ -15,28 +15,37 @@ namespace AgroLinkIA.INF.Persistencia.Configuraciones
 
             builder.HasKey(c => c.Id);
             builder.Property(c => c.Id)
-                .ValueGeneratedOnAdd();
+                   .ValueGeneratedOnAdd();
+
             builder.Property(c => c.Nombre)
-                .IsRequired()
-                .HasMaxLength(150);
+                   .IsRequired()
+                   .HasMaxLength(150);
+
             builder.Property(c => c.Variedad)
-                .HasMaxLength(100);
+                   .HasMaxLength(100);
+
             builder.Property(c => c.HectareasSembradas)
-                .HasColumnType("decimal(12,2)");
+                   .HasColumnType("decimal(10,2)");
+
             builder.Property(c => c.Estado)
-                .IsRequired()
-                .HasMaxLength(50)
-                .HasDefaultValue("Avtivo");
+                   .IsRequired()
+                   .HasMaxLength(50)
+                   .HasDefaultValue("Activo");
+
             builder.Property(c => c.Notas)
-                .HasMaxLength(500);
-            builder.Property(c => c.FechaRegistro)
-                .HasDefaultValueSql("GETDATE()");
+                   .HasMaxLength(500);
+
             builder.Property(c => c.ColorHex)
-                .IsRequired()
-                .HasMaxLength(10)
-                .HasDefaultValue("#1D9E75");
+                   .IsRequired()
+                   .HasMaxLength(10)
+                   .HasDefaultValue("#1D9E75");
+
             builder.Property(c => c.ZonaGeografica)
-                 .HasMaxLength(100);
+                   .HasMaxLength(100);
+
+            // MySQL usa CURRENT_TIMESTAMP en lugar de GETDATE()
+            builder.Property(c => c.FechaRegistro)
+                   .HasDefaultValueSql("CURRENT_TIMESTAMP");
         }
     }
 }

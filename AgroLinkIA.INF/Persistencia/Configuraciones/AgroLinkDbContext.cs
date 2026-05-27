@@ -9,17 +9,18 @@ namespace AgroLinkIA.INF.Persistencia.Configuraciones
     public class AgroLinkDbContext : DbContext
     {
         public AgroLinkDbContext(DbContextOptions<AgroLinkDbContext> opciones)
-            :base(opciones)
+            : base(opciones)
         {
         }
 
-        public DbSet<Cultivo> Cultivos { set; get; }
+        public DbSet<Cultivo> Cultivos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(
-                typeof(AgroLinkDbContext).Assembly    
+                typeof(AgroLinkDbContext).Assembly
             );
+
             base.OnModelCreating(modelBuilder);
         }
     }

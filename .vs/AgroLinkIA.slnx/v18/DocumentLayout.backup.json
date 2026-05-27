@@ -3,20 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\views\\cultivosview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\views\\cultivosview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.inf\\persistencia\\datosiniciales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|solutionrelative:agrolinkia.inf\\persistencia\\datosiniciales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.inf\\persistencia\\agrolinkdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|solutionrelative:agrolinkia.inf\\persistencia\\agrolinkdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\viewmodels\\cultivosviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\viewmodels\\cultivosviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.pre\\comandos\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{88E4DA60-5A08-6482-A428-A026F980B12E}|AgroLinkIA.PRE\\AgroLinkIA.PRE.csproj|solutionrelative:agrolinkia.pre\\comandos\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.inf\\persistencia\\configuraciones\\cultivoconfiguracion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|solutionrelative:agrolinkia.inf\\persistencia\\configuraciones\\cultivoconfiguracion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|c:\\users\\aeoch\\documents\\proyectos\\agrolinkia\\agrolinkia.inf\\migrations\\20260526020615_creacioninicialmysql.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9AE63DB8-348C-B866-CBAA-0F5FFECE5EE1}|AgroLinkIA.INF\\AgroLinkIA.INF.csproj|solutionrelative:agrolinkia.inf\\migrations\\20260526020615_creacioninicialmysql.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -38,54 +42,67 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "CultivosViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
-              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
-              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
-              "RelativeToolTip": "AgroLinkIA.PRE\\ViewModels\\CultivosViewModel.cs",
-              "ViewState": "AgIAAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-24T15:52:25.797Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "RelayCommand.cs",
-              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
-              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
-              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
-              "RelativeToolTip": "AgroLinkIA.PRE\\Comandos\\RelayCommand.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-24T15:43:14.747Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MainViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
-              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
-              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
-              "RelativeToolTip": "AgroLinkIA.PRE\\ViewModels\\MainViewModel.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Title": "AgroLinkDbContextFactory.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Persistencia\\AgroLinkDbContextFactory.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.INF\\Persistencia\\AgroLinkDbContextFactory.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Persistencia\\AgroLinkDbContextFactory.cs",
+              "RelativeToolTip": "AgroLinkIA.INF\\Persistencia\\AgroLinkDbContextFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-24T15:36:38.528Z",
+              "WhenOpened": "2026-05-27T21:41:48.816Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\appsettings.json",
+              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\appsettings.json",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\appsettings.json",
+              "RelativeToolTip": "AgroLinkIA.PRE\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-27T21:41:19.672Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CultivosView.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
-              "RelativeDocumentMoniker": "AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
-              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
-              "RelativeToolTip": "AgroLinkIA.PRE\\Views\\CultivosView.xaml.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAAABsAAAAJAAAAAAAAAA==",
+              "Title": "DatosIniciales.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Persistencia\\DatosIniciales.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.INF\\Persistencia\\DatosIniciales.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Persistencia\\DatosIniciales.cs",
+              "RelativeToolTip": "AgroLinkIA.INF\\Persistencia\\DatosIniciales.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAkwBQAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-24T15:35:15.496Z",
+              "WhenOpened": "2026-05-26T02:17:57.947Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "20260526020615_CreacionInicialMySQL.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Migrations\\20260526020615_CreacionInicialMySQL.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.INF\\Migrations\\20260526020615_CreacionInicialMySQL.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Migrations\\20260526020615_CreacionInicialMySQL.cs",
+              "RelativeToolTip": "AgroLinkIA.INF\\Migrations\\20260526020615_CreacionInicialMySQL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T02:06:16.323Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CultivoConfiguracion.cs",
+              "DocumentMoniker": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Persistencia\\Configuraciones\\CultivoConfiguracion.cs",
+              "RelativeDocumentMoniker": "AgroLinkIA.INF\\Persistencia\\Configuraciones\\CultivoConfiguracion.cs",
+              "ToolTip": "C:\\Users\\aeoch\\Documents\\Proyectos\\AgroLinkIA\\AgroLinkIA.INF\\Persistencia\\Configuraciones\\CultivoConfiguracion.cs",
+              "RelativeToolTip": "AgroLinkIA.INF\\Persistencia\\Configuraciones\\CultivoConfiguracion.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAswDIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T02:04:31.612Z",
               "EditorCaption": ""
             }
           ]

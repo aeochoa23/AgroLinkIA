@@ -1,4 +1,4 @@
-﻿using AgroLinkIA.APL.Configuracion;
+using AgroLinkIA.APL.Configuracion;
 using AgroLinkIA.INF.Configuracion;
 using AgroLinkIA.INF.Persistencia;
 using AgroLinkIA.INF.Persistencia.Configuraciones;
@@ -25,8 +25,17 @@ namespace AgroLinkIA.PRE
 
                     servicios.AgregarInfraestructura(cadenaConexion);
                     servicios.AgregarAplicacion();
+
+                    // ViewModels principales
                     servicios.AddScoped<DashboardViewModel>();
                     servicios.AddScoped<CultivosViewModel>();
+
+                    // ViewModels de los nuevos módulos
+                    servicios.AddScoped<ClimaViewModel>();
+                    servicios.AddScoped<PreciosViewModel>();
+                    servicios.AddScoped<EstadisticasViewModel>();
+                    servicios.AddSingleton<ChatbotViewModel>();
+
                     servicios.AddSingleton<MainViewModel>();
                     servicios.AddSingleton<MainWindow>();
 
